@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 | Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #F5F3F0;
+            --color-bg-alt: #EDEAE5;
+            --color-text: #1A1A1A;
+            --color-text-secondary: #4A4A4A;
+            --color-accent: #C9A961;
+            --color-accent-dark: #B8944F;
+            --color-border: #D4D1CC;
+            --color-success: #4CAF50;
+            --color-danger: #f44336;
+            --font-serif: 'Cormorant Garamond', 'Noto Serif SC', serif;
+            --font-sans: 'Nunito Sans', 'Noto Sans SC', sans-serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition-smooth);
+        }
+
+        .logo:hover {
+            color: var(--color-accent);
+        }
+
+        .logo.edit-hint {
+            color: var(--color-accent);
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: var(--spacing-xs);
+            background: var(--color-bg-alt);
+            padding: 0.25rem;
+            border-radius: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            background: transparent;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            border-radius: 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .lang-btn.active {
+            background: var(--color-text);
+            color: var(--color-bg);
+        }
+
+        .lang-btn:hover:not(.active) {
+            color: var(--color-text);
+        }
+
+        .edit-btn {
+            padding: 0.5rem 1.25rem;
+            border: 2px solid var(--color-accent);
+            background: transparent;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            cursor: pointer;
+            border-radius: 2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .edit-btn:hover {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .edit-btn.active {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .resume-wrapper {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .resume-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            right: 50%;
+            top: 10%;
+            bottom: 10%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--color-border), transparent);
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .name {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.02em;
+            animation: slideInLeft 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .title {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--color-text-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: var(--spacing-md);
+            animation: slideInLeft 0.6s ease-out 0.3s both;
+        }
+
+        .tagline {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--color-accent-dark);
+            border-left: 3px solid var(--color-accent);
+            padding-left: var(--spacing-sm);
+            animation: slideInLeft 0.6s ease-out 0.4s both;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: var(--spacing-md);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: var(--color-bg);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            animation: slideInRight 0.6s ease-out both;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.3s; }
+        .contact-item:nth-child(2) { animation-delay: 0.4s; }
+        .contact-item:nth-child(3) { animation-delay: 0.5s; }
+        .contact-item:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .contact-item:hover {
+            background: var(--color-bg-alt);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-accent);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 0;
+        }
+
+        .left-column {
+            padding: var(--spacing-xl);
+            border-right: 1px solid var(--color-border);
+        }
+
+        .right-column {
+            padding: var(--spacing-xl);
+            background: var(--color-bg);
+        }
+
+        .section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-number {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--color-accent);
+        }
+
+        .experience-item {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border);
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .experience-item:hover {
+            padding-left: var(--spacing-sm);
+        }
+
+        .experience-item:hover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--color-accent);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .experience-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .experience-date {
+            font-size: 0.875rem;
+            color: var(--color-accent-dark);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+
+        .experience-company {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .experience-description {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .experience-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-description li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-description li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        .education-item {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-degree {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-school {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .education-date {
+            font-size: 0.85rem;
+            color: var(--color-accent-dark);
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .skill-category {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .skill-category:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.15);
+        }
+
+        .skill-category-title {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-accent-dark);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.35rem 0.75rem;
+            background: var(--color-bg);
+            border-radius: 3px;
+            font-size: 0.85rem;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-tag:hover {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .project-item {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: white;
+            border-radius: 6px;
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .project-item:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .certification-item {
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px dashed var(--color-border);
+        }
+
+        .certification-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .certification-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .certification-org {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer {
+            margin-top: var(--spacing-xl);
+            text-align: center;
+            padding: var(--spacing-lg);
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-content {
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .hero-section::after {
+                display: none;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .right-column {
+                background: white;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-sm);
+            }
+
+            .name {
+                font-size: 2.5rem;
+            }
+
+            .title {
+                font-size: 1rem;
+            }
+
+            .hero-section,
+            .left-column,
+            .right-column {
+                padding: var(--spacing-lg);
+            }
+
+            .section-number {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .resume-wrapper {
+                box-shadow: none;
+            }
+
+            .lang-switch,
+            .edit-btn {
+                display: none;
+            }
+
+            .experience-item:hover,
+            .skill-category:hover,
+            .project-item:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        .edit-mode .experience-item:hover,
+        .edit-mode .skill-category:hover,
+        .edit-mode .project-item:hover {
+            transform: none;
+        }
+
+        .edit-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid var(--color-accent);
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: inherit;
+            color: var(--color-text);
+            background: white;
+            transition: var(--transition-smooth);
+        }
+
+        .edit-input:focus {
+            outline: none;
+            border-color: var(--color-accent-dark);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+        }
+
+        .edit-textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 0.5rem;
+            border: 2px solid var(--color-accent);
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            color: var(--color-text);
+            background: white;
+            resize: vertical;
+            transition: var(--transition-smooth);
+        }
+
+        .edit-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-dark);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+        }
+
+        .edit-tag {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            margin: 0.25rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 3px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .edit-tag:hover {
+            background: var(--color-danger);
+            color: white;
+            border-color: var(--color-danger);
+        }
+
+        .add-tag-btn {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            margin: 0.25rem;
+            background: white;
+            border: 2px dashed var(--color-accent);
+            border-radius: 3px;
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .add-tag-btn:hover {
+            background: var(--color-accent);
+            color: white;
+            border-style: solid;
+        }
+
+        .edit-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: var(--spacing-sm);
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 2rem;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .save-btn {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .cancel-btn {
+            background: white;
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+        }
+
+        .cancel-btn:hover {
+            background: var(--color-bg);
+            transform: translateY(-2px);
+        }
+
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            z-index: 2000;
+            animation: slideInRight 0.3s ease-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .notification.success {
+            background: var(--color-success);
+        }
+
+        .notification.error {
+            background: var(--color-danger);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo" id="logo" title="点击3次进入编辑模式">Curriculum Vitae</div>
+            <div class="header-actions">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                    <button class="lang-btn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+                </div>
+                <button class="edit-btn hidden" id="editBtn" onclick="toggleEditMode()">编辑</button>
+            </div>
+        </header>
+
+        <div class="resume-wrapper" id="resumeWrapper">
+            <!-- 内容将通过JavaScript动态加载 -->
+        </div>
+
+        <footer class="footer">
+            <p class="footer-content" id="footer"></p>
+        </footer>
+    </div>
+
+    <div class="edit-actions hidden" id="editActions">
+        <button class="cancel-btn" onclick="cancelEdit()">取消</button>
+        <button class="save-btn" onclick="saveChanges()">保存修改</button>
+    </div>
+
+    <script>
+        let resumeData = null;
+        let currentLang = 'zh';
+        let isEditMode = false;
+        let clickCount = 0;
+        let clickTimer = null;
+
+        async function loadResumeData() {
+            try {
+                const response = await fetch('resume-data.json');
+                resumeData = await response.json();
+                renderResume();
+            } catch (error) {
+                console.error('加载简历数据失败:', error);
+                showNotification('加载简历数据失败', 'error');
+            }
+        }
+
+        function renderResume() {
+            const wrapper = document.getElementById('resumeWrapper');
+            const data = resumeData;
+            
+            wrapper.innerHTML = `
+                <div class="hero-section">
+                    <div class="hero-left">
+                        <h1 class="name" data-field="personal.name">${getText(data.personal.name)}</h1>
+                        <p class="title" data-field="personal.title">${getText(data.personal.title)}</p>
+                        <p class="tagline" data-field="personal.tagline">${getText(data.personal.tagline)}</p>
+                    </div>
+                    <div class="hero-right">
+                        <div class="contact-item">
+                            <div class="contact-icon">✉</div>
+                            <div class="contact-info">
+                                <span class="contact-label" data-zh="邮箱" data-en="Email">${currentLang === 'zh' ? '邮箱' : 'Email'}</span>
+                                <span class="contact-value" data-field="personal.email">${data.personal.email}</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-info">
+                                <span class="contact-label" data-zh="电话" data-en="Phone">${currentLang === 'zh' ? '电话' : 'Phone'}</span>
+                                <span class="contact-value" data-field="personal.phone">${data.personal.phone}</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-info">
+                                <span class="contact-label" data-zh="地址" data-en="Location">${currentLang === 'zh' ? '地址' : 'Location'}</span>
+                                <span class="contact-value" data-field="personal.location">${getText(data.personal.location)}</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🔗</div>
+                            <div class="contact-info">
+                                <span class="contact-label">GitHub</span>
+                                <span class="contact-value" data-field="personal.github">${data.personal.github}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-content">
+                    <div class="left-column">
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">01</span>
+                                <h2 class="section-title" data-zh="工作经历" data-en="Experience">${currentLang === 'zh' ? '工作经历' : 'Experience'}</h2>
+                            </div>
+                            ${renderExperience(data.experience)}
+                        </section>
+
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">02</span>
+                                <h2 class="section-title" data-zh="教育背景" data-en="Education">${currentLang === 'zh' ? '教育背景' : 'Education'}</h2>
+                            </div>
+                            ${renderEducation(data.education)}
+                        </section>
+                    </div>
+
+                    <div class="right-column">
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">03</span>
+                                <h2 class="section-title" data-zh="专业技能" data-en="Skills">${currentLang === 'zh' ? '专业技能' : 'Skills'}</h2>
+                            </div>
+                            ${renderSkills(data.skills)}
+                        </section>
+
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">04</span>
+                                <h2 class="section-title" data-zh="项目经验" data-en="Projects">${currentLang === 'zh' ? '项目经验' : 'Projects'}</h2>
+                            </div>
+                            ${renderProjects(data.projects)}
+                        </section>
+
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">05</span>
+                                <h2 class="section-title" data-zh="证书认证" data-en="Certifications">${currentLang === 'zh' ? '证书认证' : 'Certifications'}</h2>
+                            </div>
+                            ${renderCertifications(data.certifications)}
+                        </section>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('footer').textContent = getText(data.footer);
+        }
+
+        function getText(obj) {
+            if (typeof obj === 'string') return obj;
+            return obj[currentLang] || obj.zh || obj.en || '';
+        }
+
+        function renderExperience(experience) {
+            return experience.map((exp, index) => `
+                <div class="experience-item" data-index="${index}">
+                    <div class="experience-header">
+                        <h3 class="experience-title" data-field="experience[${index}].title">${getText(exp.title)}</h3>
+                        <span class="experience-date" data-field="experience[${index}].date">${exp.date}</span>
+                    </div>
+                    <p class="experience-company" data-field="experience[${index}].company">${getText(exp.company)}</p>
+                    <div class="experience-description">
+                        <ul>
+                            ${exp.description.map((desc, i) => `
+                                <li data-field="experience[${index}].description[${i}]">${getText(desc)}</li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderEducation(education) {
+            return education.map((edu, index) => `
+                <div class="education-item" data-index="${index}">
+                    <h3 class="education-degree" data-field="education[${index}].degree">${getText(edu.degree)}</h3>
+                    <p class="education-school" data-field="education[${index}].school">${getText(edu.school)}</p>
+                    <p class="education-date" data-field="education[${index}].date">${edu.date}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderSkills(skills) {
+            return `<div class="skills-grid">${skills.map((skill, index) => `
+                <div class="skill-category" data-index="${index}">
+                    <h3 class="skill-category-title" data-field="skills[${index}].category">${getText(skill.category)}</h3>
+                    <div class="skill-tags">
+                        ${skill.items.map(item => `<span class="skill-tag">${item}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('')}</div>`;
+        }
+
+        function renderProjects(projects) {
+            return projects.map((project, index) => `
+                <div class="project-item" data-index="${index}">
+                    <h3 class="project-title" data-field="projects[${index}].title">${getText(project.title)}</h3>
+                    <p class="project-description" data-field="projects[${index}].description">${getText(project.description)}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderCertifications(certifications) {
+            return certifications.map((cert, index) => `
+                <div class="certification-item" data-index="${index}">
+                    <p class="certification-name" data-field="certifications[${index}].name">${getText(cert.name)}</p>
+                    <p class="certification-org">${getText(cert.org)} · ${cert.year}</p>
+                </div>
+            `).join('');
+        }
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            renderResume();
+        }
+
+        document.getElementById('logo').addEventListener('click', function() {
+            clickCount++;
+            
+            if (clickTimer) clearTimeout(clickTimer);
+            
+            this.classList.add('edit-hint');
+            
+            if (clickCount >= 3) {
+                document.getElementById('editBtn').classList.remove('hidden');
+                showNotification('编辑模式已激活！点击"编辑"按钮开始修改', 'success');
+                clickCount = 0;
+            }
+            
+            clickTimer = setTimeout(() => {
+                clickCount = 0;
+                this.classList.remove('edit-hint');
+            }, 1000);
+        });
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editBtn = document.getElementById('editBtn');
+            const editActions = document.getElementById('editActions');
+            const wrapper = document.getElementById('resumeWrapper');
+            
+            if (isEditMode) {
+                editBtn.textContent = '预览';
+                editBtn.classList.add('active');
+                editActions.classList.remove('hidden');
+                wrapper.classList.add('edit-mode');
+                enableEditing();
+            } else {
+                editBtn.textContent = '编辑';
+                editBtn.classList.remove('active');
+                editActions.classList.add('hidden');
+                wrapper.classList.remove('edit-mode');
+                renderResume();
+            }
+        }
+
+        function enableEditing() {
+            document.querySelectorAll('[data-field]').forEach(element => {
+                const field = element.dataset.field;
+                const value = element.textContent.trim();
+                
+                if (element.tagName === 'LI') {
+                    element.innerHTML = `<input type="text" class="edit-input" value="${value}" data-field="${field}">`;
+                } else if (element.classList.contains('experience-description')) {
+                    // 保持列表结构
+                } else {
+                    element.innerHTML = `<input type="text" class="edit-input" value="${value}" data-field="${field}">`;
+                }
+            });
+
+            document.querySelectorAll('.skill-tags').forEach((tagsContainer, catIndex) => {
+                const tags = tagsContainer.querySelectorAll('.skill-tag');
+                let tagsHtml = '';
+                tags.forEach((tag, tagIndex) => {
+                    tagsHtml += `<span class="edit-tag" onclick="removeSkill(${catIndex}, ${tagIndex})">${tag.textContent}</span>`;
+                });
+                tagsHtml += `<span class="add-tag-btn" onclick="addSkill(${catIndex})">+ 添加</span>`;
+                tagsContainer.innerHTML = tagsHtml;
+            });
+        }
+
+        function saveCurrentEdits() {
+            document.querySelectorAll('.edit-input').forEach(input => {
+                const field = input.dataset.field;
+                const value = input.value.trim();
+                setFieldValue(field, value);
+            });
+        }
+
+        function removeSkill(catIndex, tagIndex) {
+            saveCurrentEdits();
+            resumeData.skills[catIndex].items.splice(tagIndex, 1);
+            enableEditing();
+        }
+
+        function addSkill(catIndex) {
+            saveCurrentEdits();
+            const skill = prompt('请输入新技能:');
+            if (skill && skill.trim()) {
+                resumeData.skills[catIndex].items.push(skill.trim());
+                enableEditing();
+            }
+        }
+
+        function cancelEdit() {
+            isEditMode = false;
+            document.getElementById('editBtn').textContent = '编辑';
+            document.getElementById('editBtn').classList.remove('active');
+            document.getElementById('editActions').classList.add('hidden');
+            document.getElementById('resumeWrapper').classList.remove('edit-mode');
+            loadResumeData();
+        }
+
+        async function saveChanges() {
+            document.querySelectorAll('.edit-input').forEach(input => {
+                const field = input.dataset.field;
+                const value = input.value.trim();
+                setFieldValue(field, value);
+            });
+
+            try {
+                const response = await fetch('resume-data.json', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(resumeData, null, 2)
+                });
+
+                if (response.ok || response.status === 405) {
+                    localStorage.setItem('resumeData', JSON.stringify(resumeData));
+                    showNotification('保存成功！数据已缓存到本地', 'success');
+                    toggleEditMode();
+                } else {
+                    localStorage.setItem('resumeData', JSON.stringify(resumeData));
+                    showNotification('保存成功！数据已缓存到本地', 'success');
+                    toggleEditMode();
+                }
+            } catch (error) {
+                localStorage.setItem('resumeData', JSON.stringify(resumeData));
+                showNotification('保存成功！数据已缓存到本地', 'success');
+                toggleEditMode();
+            }
+        }
+
+        function setFieldValue(field, value) {
+            const keys = field.replace(/\[(\d+)\]/g, '.$1').split('.');
+            let obj = resumeData;
+            
+            for (let i = 0; i < keys.length - 1; i++) {
+                obj = obj[keys[i]];
+            }
+            
+            const lastKey = keys[keys.length - 1];
+            if (obj[lastKey] && typeof obj[lastKey] === 'object' && (obj[lastKey].zh || obj[lastKey].en)) {
+                obj[lastKey][currentLang] = value;
+            } else {
+                obj[lastKey] = value;
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const cachedData = localStorage.getItem('resumeData');
+            if (cachedData) {
+                resumeData = JSON.parse(cachedData);
+                renderResume();
+            } else {
+                loadResumeData();
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
