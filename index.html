@@ -476,6 +476,36 @@
             font-weight: 500;
         }
 
+        .hobbies-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .hobby-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            padding: var(--spacing-sm);
+            background: var(--color-bg);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        .hobby-item:hover {
+            background: var(--color-bg-alt);
+            transform: translateX(5px);
+        }
+
+        .hobby-icon {
+            color: var(--color-accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
         .skills-grid {
             display: grid;
             gap: var(--spacing-md);
@@ -931,12 +961,20 @@
                             </div>
                             ${renderEducation(data.education)}
                         </section>
+
+                        <section class="section">
+                            <div class="section-header">
+                                <span class="section-number">03</span>
+                                <h2 class="section-title">${getText(data.hobbies.title)}</h2>
+                            </div>
+                            ${renderHobbies(data.hobbies)}
+                        </section>
                     </div>
 
                     <div class="right-column">
                         <section class="section">
                             <div class="section-header">
-                                <span class="section-number">03</span>
+                                <span class="section-number">04</span>
                                 <h2 class="section-title" data-zh="专业技能" data-en="Skills">${currentLang === 'zh' ? '专业技能' : 'Skills'}</h2>
                             </div>
                             ${renderSkills(data.skills)}
@@ -944,7 +982,7 @@
 
                         <section class="section">
                             <div class="section-header">
-                                <span class="section-number">04</span>
+                                <span class="section-number">05</span>
                                 <h2 class="section-title" data-zh="项目经验" data-en="Projects">${currentLang === 'zh' ? '项目经验' : 'Projects'}</h2>
                             </div>
                             ${renderProjects(data.projects)}
@@ -952,7 +990,7 @@
 
                         <section class="section">
                             <div class="section-header">
-                                <span class="section-number">05</span>
+                                <span class="section-number">06</span>
                                 <h2 class="section-title" data-zh="证书认证" data-en="Certifications">${currentLang === 'zh' ? '证书认证' : 'Certifications'}</h2>
                             </div>
                             ${renderCertifications(data.certifications)}
@@ -996,6 +1034,19 @@
                     <p class="education-date" data-field="education[${index}].date">${edu.date}</p>
                 </div>
             `).join('');
+        }
+
+        function renderHobbies(hobbies) {
+            return `
+                <div class="hobbies-content">
+                    ${hobbies.items.map((item, index) => `
+                        <p class="hobby-item" data-field="hobbies.items[${index}]">
+                            <span class="hobby-icon">★</span>
+                            ${getText(item)}
+                        </p>
+                    `).join('')}
+                </div>
+            `;
         }
 
         function renderSkills(skills) {
