@@ -1,94 +1,152 @@
 {
   "personal": {
     "name": {
-      "zh": "张三",
-      "en": "San Zhang"
+      "zh": "李硕",
+      "en": "Shuo Li"
     },
     "title": {
-      "zh": "高级软件工程师 | 全栈开发者",
-      "en": "Senior Software Engineer | Full Stack Developer"
+      "zh": "高级Java工程师 | 16年经验",
+      "en": "Senior Java Engineer | 16 Years of Experience"
     },
     "tagline": {
-      "zh": "用代码创造价值，以技术驱动创新",
-      "en": "Creating value through code, driving innovation with technology"
+      "zh": "专注于微服务架构与分布式系统开发",
+      "en": "Focused on microservices architecture and distributed system development"
     },
-    "email": "zhangsan@email.com",
-    "phone": "+86 138-0000-0000",
+    "email": "15394247@qq.com",
+    "phone": "+86 150-6886-6856",
     "location": {
-      "zh": "北京市朝阳区",
-      "en": "Chaoyang District, Beijing"
+      "zh": "中国杭州",
+      "en": "Hangzhou, China"
     },
-    "github": "github.com/zhangsan"
+    "github": "https://lishuo19001.github.io/resume/"
   },
   "experience": [
     {
       "title": {
-        "zh": "高级软件工程师",
-        "en": "Senior Software Engineer"
+        "zh": "高级Java工程师",
+        "en": "Senior Java Engineer"
       },
-      "date": "2021 - Present",
+      "date": "2023.03 - 至今",
       "company": {
-        "zh": "某科技有限公司",
-        "en": "Tech Company Ltd."
+        "zh": "浙江中自庆安新能源技术有限公司",
+        "en": "Zhejiang Zhongzi Qing'an New Energy Technology Co., Ltd."
       },
       "description": [
         {
-          "zh": "负责核心业务系统的架构设计与开发，带领5人团队完成多个重要项目",
-          "en": "Led architecture design and development of core business systems, managing a team of 5 to deliver multiple key projects"
+          "zh": "主导煤矿诊断系统的全生命周期开发，从需求分析到成功部署，实现0到1的成功上线",
+          "en": "Spearheaded the full lifecycle development of the Coal Mine Diagnostic System, leading it from initial requirement analysis to successful deployment and achieving a successful 0-to-1 launch"
         },
         {
-          "zh": "优化系统性能，将响应时间降低40%，系统可用性提升至99.9%",
-          "en": "Optimized system performance, reducing response time by 40% and improving availability to 99.9%"
+          "zh": "开发维护宁波地铁5、6、7号线、杭州12号线、杭海城际铁路等重大轨道交通项目的诊断软件系统",
+          "en": "Developed and maintained diagnostic software systems for major rail transit projects, including Ningbo Metro Lines 5, 6, 7, Hangzhou Line 12, and the Hanghai Intercity Railway"
         },
         {
-          "zh": "引入微服务架构，实现系统的水平扩展，支持千万级用户访问",
-          "en": "Implemented microservices architecture, enabling horizontal scaling to support tens of millions of users"
+          "zh": "参与风电关键部件智能安全监测系统软件开发，显著提升运行安全性和稳定性",
+          "en": "Contributed to the software development of the Intelligent Safety Monitoring System for wind turbine major components, significantly enhancing operational safety and stability"
+        },
+        {
+          "zh": "主导集中控制系统的开发、部署和维护，成功完成200TB+数据的迁移和备份",
+          "en": "Led the development, deployment, and maintenance of the Centralized Control System, successfully executing the migration and backup of 200TB+ of data"
         }
       ]
     },
     {
       "title": {
-        "zh": "软件工程师",
-        "en": "Software Engineer"
+        "zh": "Java工程师",
+        "en": "Java Engineer"
       },
-      "date": "2018 - 2021",
+      "date": "2021.03 - 2023.01",
       "company": {
-        "zh": "某互联网公司",
-        "en": "Internet Company"
+        "zh": "杭州必腾品牌管理有限公司",
+        "en": "Hangzhou Biteng Brand Management Co., Ltd."
       },
       "description": [
         {
-          "zh": "参与电商平台核心模块开发，日均处理订单量达10万+",
-          "en": "Developed core modules for e-commerce platform, processing 100K+ daily orders"
+          "zh": "产品全生命周期研发：主导需求评审与技术方案设计，从开发视角优化产品逻辑；负责系统功能迭代、架构升级及性能调优，确保高质量交付",
+          "en": "Full lifecycle product R&D: Led requirement reviews and technical solution design, optimizing product logic from a development perspective; responsible for system feature iteration, architecture upgrades, and performance tuning to ensure high-quality delivery"
         },
         {
-          "zh": "设计并实现实时数据分析系统，为业务决策提供数据支持",
-          "en": "Designed and implemented real-time data analytics system to support business decisions"
+          "zh": "复杂系统集成与拓展：主导与东南亚电商平台及第三方系统（WMS/OMS/FMS）的深度对接，独立完成方案制定、核心开发及长期维护，打通跨境业务数据链路",
+          "en": "Complex system integration and expansion: Led deep integration with Southeast Asian e-commerce platforms and third-party systems (WMS/OMS/FMS), independently completing solution formulation, core development, and long-term maintenance to打通跨境业务数据链路"
         },
         {
-          "zh": "编写技术文档和代码规范，提升团队代码质量和开发效率",
-          "en": "Authored technical documentation and coding standards, improving code quality and development efficiency"
+          "zh": "跨部门协同与运维保障：建立产研测服高效协作机制，协同测试溯源缺陷、赋能客服解决技术难题；快速响应并闭环线上客户问题，保障系统高可用性",
+          "en": "Cross-department collaboration and operations assurance: Established efficient collaboration mechanisms for product, R&D, testing, and service teams; collaborated with testing to trace defects, empowered customer service to solve technical issues; quickly responded and closed online customer problems to ensure high system availability"
+        },
+        {
+          "zh": "商品中心重构：独立重构商品核心模块，优化底层架构与查询性能，支撑海量SKU的高效管理",
+          "en": "Product center refactoring: Independently refactored the core product module, optimized underlying architecture and query performance, supporting efficient management of massive SKUs"
+        },
+        {
+          "zh": "订单逻辑优化：重写订单-商品智能匹配引擎，解决复杂场景下的库存分配难题，提升订单履约成功率",
+          "en": "Order logic optimization: Rewrote the order-product intelligent matching engine, solving inventory allocation challenges in complex scenarios, improving order fulfillment success rate"
+        },
+        {
+          "zh": "电商生态集成：搭建多平台商品发布通道，实现跨平台一键分发；完成多家第三方WMS系统对接，打通供应链全链路数据",
+          "en": "E-commerce ecosystem integration: Built multi-platform product publishing channels, achieving cross-platform one-click distribution; completed integration with multiple third-party WMS systems,打通供应链全链路数据"
         }
       ]
     },
     {
       "title": {
-        "zh": "初级开发工程师",
-        "en": "Junior Developer"
+        "zh": "Java工程师",
+        "en": "Java Engineer"
       },
-      "date": "2016 - 2018",
+      "date": "2019.10 - 2021.03",
       "company": {
-        "zh": "某科技公司",
-        "en": "Technology Startup"
+        "zh": "杭州星彧科技有限公司",
+        "en": "Hangzhou Xingyu Technology Co., Ltd."
       },
       "description": [
         {
-          "zh": "参与公司官网及内部管理系统的开发与维护",
-          "en": "Participated in development and maintenance of company website and internal management systems"
+          "zh": "主导专业牙科预约管理工具牙E悦的后端开发和维护，确保稳定的预约调度和数据管理",
+          "en": "Spearheaded the backend development and maintenance of Ya E Yue, a professional dental appointment management tool, ensuring stable scheduling and data management"
         },
         {
-          "zh": "协助团队完成数据库设计和API接口开发",
-          "en": "Assisted in database design and API interface development"
+          "zh": "开发维护公司自营电商商城项目的后端架构，支持日常业务运营和功能迭代",
+          "en": "Developed and maintained the backend architecture for the company's proprietary e-commerce mall project, supporting daily business operations and feature iterations"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "Java工程师",
+        "en": "Java Engineer"
+      },
+      "date": "2017.02 - 2019.10",
+      "company": {
+        "zh": "老板电器集团",
+        "en": "Robam"
+      },
+      "description": [
+        {
+          "zh": "参与技术方案评审，主导RESTful API和后台管理系统的开发",
+          "en": "Participated in technical solution reviews and led the development of RESTful APIs and backend management systems"
+        },
+        {
+          "zh": "集成下厨房、豆果美食、天猫精灵等第三方平台，扩展智能厨房电器的生态连接",
+          "en": "Integrated third-party platforms including Xiachufang, Douguo Recipe, and Tmall Genie, expanding the ecosystem connectivity of smart kitchen appliances"
+        },
+        {
+          "zh": "定义通信协议并开发协议解析模块，确保设备间的无缝交互",
+          "en": "Facilitated hardware-software integration by defining communication protocols and developing protocol parsing modules to ensure seamless device interaction"
+        }
+      ]
+    },
+    {
+      "title": {
+        "zh": "技术质量与支持专员",
+        "en": "Technical Quality & Support Specialist"
+      },
+      "date": "2010.09 - 2016.12",
+      "company": {
+        "zh": "东方电气新能源装备（杭州）有限公司",
+        "en": "Dongfang Electric New Energy Equipment (Hangzhou) Co., Ltd."
+      },
+      "description": [
+        {
+          "zh": "为新能源设备制造提供技术质量保证和现场支持",
+          "en": "Provided technical quality assurance and on-site support for new energy equipment manufacturing"
         }
       ]
     }
@@ -96,103 +154,119 @@
   "education": [
     {
       "degree": {
-        "zh": "计算机科学与技术 · 硕士",
-        "en": "M.S. Computer Science and Technology"
+        "zh": "本科",
+        "en": "Bachelor's Degree"
       },
       "school": {
-        "zh": "北京大学",
-        "en": "Peking University"
+        "zh": "武汉理工大学",
+        "en": "Wuhan University of Technology"
       },
-      "date": "2014 - 2016"
-    },
-    {
-      "degree": {
-        "zh": "软件工程 · 学士",
-        "en": "B.S. Software Engineering"
-      },
-      "school": {
-        "zh": "清华大学",
-        "en": "Tsinghua University"
-      },
-      "date": "2010 - 2014"
+      "date": "2006-2010"
     }
   ],
+  "hobbies": {
+    "title": {
+      "zh": "兴趣爱好",
+      "en": "Hobbies & Interests"
+    },
+    "items": [
+      {
+        "zh": "团体运动：热爱足球，享受团队协作带来的乐趣",
+        "en": "Team Sports: Passionate about football, enjoying the fun of teamwork"
+      },
+      {
+        "zh": "音乐：擅长吉他弹唱，有乐队演出经验",
+        "en": "Music: Skilled in guitar playing and singing, with band performance experience"
+      }
+    ]
+  },
   "skills": [
     {
       "category": {
-        "zh": "编程语言",
-        "en": "Programming Languages"
+        "zh": "微服务与中间件",
+        "en": "Microservices & Middleware"
       },
-      "items": ["JavaScript", "TypeScript", "Python", "Java", "Go"]
+      "items": ["Dubbo", "Spring Cloud", "MyBatis", "Hibernate", "JPA", "RocketMQ", "Kafka"]
     },
     {
       "category": {
-        "zh": "前端技术",
-        "en": "Frontend"
+        "zh": "数据库与基础设施",
+        "en": "Database & Infrastructure"
       },
-      "items": ["React", "Vue.js", "Node.js", "Webpack"]
+      "items": ["MySQL", "PostgreSQL", "Redis", "Linux"]
     },
     {
       "category": {
-        "zh": "后端技术",
-        "en": "Backend"
+        "zh": "DevOps与容器化",
+        "en": "DevOps & Containerization"
       },
-      "items": ["Spring Boot", "Django", "Microservices", "RESTful API"]
+      "items": ["CI/CD", "Docker", "Kubernetes"]
     },
     {
       "category": {
-        "zh": "数据库 & 工具",
-        "en": "Database & Tools"
+        "zh": "系统开发经验",
+        "en": "System Development"
       },
-      "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Docker", "Kubernetes"]
+      "items": ["SaaS平台", "分布式系统", "工业物联网", "智能制造", "ERP", "OMS", "WMS"]
+    },
+    {
+      "category": {
+        "zh": "语言能力",
+        "en": "Language Skills"
+      },
+      "items": ["CET-6", "英语技术沟通"]
     }
   ],
   "projects": [
     {
       "title": {
-        "zh": "电商微服务平台",
-        "en": "E-commerce Microservices Platform"
+        "zh": "煤矿诊断系统全栈建设",
+        "en": "Full-Stack Construction of Coal Mine Diagnostic System"
       },
       "description": {
-        "zh": "基于Spring Cloud和Kubernetes构建的分布式电商系统，支持百万级并发访问，实现服务治理、熔断降级、分布式事务等核心功能。",
-        "en": "Distributed e-commerce system built with Spring Cloud and Kubernetes, supporting millions of concurrent visits with service governance, circuit breaker, and distributed transactions."
+        "zh": "从零主导架构设计与研发，构建高可用监控架构，确保实时稳定的数据采集与分析，系统稳定性达99.9%，为公司煤矿监控业务提供核心软件质量保障。",
+        "en": "Led the architecture design and R&D from scratch. Built a high-availability monitoring architecture that ensured real-time, stable data collection and analysis, achieving 99.9% system stability."
       }
     },
     {
       "title": {
-        "zh": "实时数据分析平台",
-        "en": "Real-time Data Analytics Platform"
+        "zh": "DAS系统创新研发",
+        "en": "DAS System Innovation & R&D"
       },
       "description": {
-        "zh": "使用Flink和Kafka构建的实时数据处理系统，实现用户行为分析和业务指标监控，数据处理延迟低于100ms。",
-        "en": "Real-time data processing system using Flink and Kafka for user behavior analysis and business metrics monitoring, with processing latency under 100ms."
+        "zh": "管理分布式声学传感（DAS）系统的技术选型、原型设计和全生命周期开发。创新性实现第三方滚轮系统集成方案解决异构系统兼容问题，主导10+敏捷迭代，成功建立公司第二条核心监控产品线。",
+        "en": "Managed the technology selection, prototyping, and full lifecycle of the Distributed Acoustic Sensing (DAS) system. Innovatively implemented a Third-party Roller System Integration Solution to resolve heterogeneous system compatibility issues."
+      }
+    },
+    {
+      "title": {
+        "zh": "海量数据治理与架构升级",
+        "en": "Massive Data Governance & Architecture Upgrade"
+      },
+      "description": {
+        "zh": "主导遗留数据系统重构和200TB+数据无缝迁移。独立构建维护高可用MySQL集群，完成200+项目数据割接，零业务中断，显著提升查询性能和存储扩展性。",
+        "en": "Led the refactoring of legacy data systems and the seamless migration of over 200TB of data. Independently built and maintained a high-availability MySQL cluster, completing the data cutover for 200+ projects with zero business interruption."
+      }
+    },
+    {
+      "title": {
+        "zh": "容器化标准化",
+        "en": "Containerization Standardization"
+      },
+      "description": {
+        "zh": "通过构建标准化Docker镜像仓库和配置系统，主导轨道交通系统容器化改造，统一交付标准，大幅缩短环境搭建时间，加速DevOps转型。",
+        "en": "Spearheaded the containerization transformation of rail transit systems by building a standardized Docker image repository and configuration system, unified delivery standards and accelerated the DevOps transformation."
       }
     }
   ],
   "certifications": [
     {
-      "name": "AWS Solutions Architect Professional",
-      "org": "Amazon Web Services",
-      "year": "2023"
-    },
-    {
-      "name": {
-        "zh": "阿里云认证架构师",
-        "en": "Alibaba Cloud Certified Architect"
-      },
+      "name": "CET-6",
       "org": {
-        "zh": "阿里云",
-        "en": "Alibaba Cloud"
+        "zh": "大学英语六级",
+        "en": "College English Test Band 6"
       },
-      "year": "2022"
-    },
-    {
-      "name": {
-        "zh": "PMP项目管理专业人士",
-        "en": "PMP Project Management Professional"
-      },
-      "org": "PMI",
-      "year": "2021"
+      "year": "2006"
     }
   ],
   "footer": {
